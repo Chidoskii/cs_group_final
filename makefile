@@ -5,13 +5,17 @@ GEN = sudoku_board
 SOLVER = solve_sudoku
 CP_SOLVER = constraint_solver
 OMP_SOLVER = constraint_solver_omp
+NORVIG_SOLVER = norvig_solver
+NORVIG_OMP_SOLVER = norvig_solver_omp
 
 GEN_SRC = sudoku_board.cpp
 SOLVER_SRC = solve_sudoku.cpp
 CP_SRC = constraint_solver.cpp
 OMP_SRC = constraint_solver_omp.cpp
+NORVIG_SRC = norvig_solver.cpp
+NORVIG_OMP_SRC = norvig_solver_omp.cpp
 
-all: $(GEN) $(SOLVER) $(CP_SOLVER) $(OMP_SOLVER)
+all: $(GEN) $(SOLVER) $(CP_SOLVER) $(OMP_SOLVER) $(NORVIG_SOLVER) $(NORVIG_OMP_SOLVER)
 
 $(GEN): $(GEN_SRC)
 	$(CXX) $(CXXFLAGS) $(GEN_SRC) -o $(GEN)
@@ -25,6 +29,12 @@ $(CP_SOLVER): $(CP_SRC)
 $(OMP_SOLVER): $(OMP_SRC)
 	$(CXX) $(CXXFLAGS) $(OMP_SRC) -o $(OMP_SOLVER)
 
+$(NORVIG_SOLVER): $(NORVIG_SRC)
+	$(CXX) $(CXXFLAGS) $(NORVIG_SRC) -o $(NORVIG_SOLVER)
+
+$(NORVIG_OMP_SOLVER): $(NORVIG_OMP_SRC)
+	$(CXX) $(CXXFLAGS) $(NORVIG_OMP_SRC) -o $(NORVIG_OMP_SOLVER)
+
 run-gen:
 	./$(GEN) $(ARGS)
 
@@ -37,5 +47,11 @@ run-cp:
 run-omp:
 	./$(OMP_SOLVER)
 
+run-norvig:
+	./$(NORVIG_SOLVER)
+
+run-norvig-omp:
+	./$(NORVIG_OMP_SOLVER)
+
 clean:
-	rm -f $(GEN) $(SOLVER) $(CP_SOLVER) $(OMP_SOLVER)
+	rm -f $(GEN) $(SOLVER) $(CP_SOLVER) $(OMP_SOLVER) $(NORVIG_SOLVER) $(NORVIG_OMP_SOLVER)
